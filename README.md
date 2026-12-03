@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Turbo Clash Arcade — 2D Fighting Game (Godot 4)
 
 A complete, self-contained 2D arcade fighting game built with **Godot Engine 4** and **GDScript** (`CharacterBody2D`, `AnimatedSprite2D`, `Area2D`, `CollisionShape2D`, Input Map actions, signals, and JSON persistence).
@@ -34,3 +35,7 @@ Zero external asset downloads are required—fighter sprite sheets, arena backgr
 - `scripts/battle/Battle.gd` — Best-of-3 round match loop, 60s timer, combo tracker, hit sparks, floating damage numbers, camera shake, and pause overlay.
 - `scripts/ui/` — `MainMenu.gd`, `FighterSelect.gd`, `LevelSelect.gd`, `Shop.gd`, `ResultScreen.gd`, `TouchButton.gd`.
 - `scenes/` — `MainMenu.tscn`, `FighterSelect.tscn`, `LevelSelect.tscn`, `Battle.tscn`, `Player.tscn`, `Enemy.tscn`, `Boss.tscn`, `Shop.tscn`, `ResultScreen.tscn`.
+=======
+# StrikeSaga
+A 2D arcade fighting game built with Godot 4 and GDScript, featuring AI battles, three-round matches, challenging bosses, level progression, coin rewards, and an upgrade shop.
+>>>>>>> f5d762010acd01ee39c126769ec82153f23ae162
