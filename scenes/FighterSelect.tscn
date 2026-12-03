@@ -1,0 +1,212 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/FighterSelect.gd" id="1_fs"]
+
+[node name="FighterSelect" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fs")
+
+[node name="BG" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.06, 0.07, 0.14, 1)
+
+[node name="TopBar" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 36.0
+offset_top = 20.0
+offset_right = -36.0
+offset_bottom = 78.0
+grow_horizontal = 2
+
+[node name="TitleLabel" type="Label" parent="TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.86, 0.25, 1)
+theme_override_font_sizes/font_size = 34
+text = "CHOOSE YOUR FIGHTER"
+
+[node name="CoinsPanel" type="PanelContainer" parent="TopBar"]
+custom_minimum_size = Vector2(210, 0)
+layout_mode = 2
+
+[node name="HBox" type="HBoxContainer" parent="TopBar/CoinsPanel"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 8
+
+[node name="CoinIcon" type="TextureRect" parent="TopBar/CoinsPanel/HBox"]
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CoinsLabel" type="Label" parent="TopBar/CoinsPanel/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.25, 1)
+theme_override_font_sizes/font_size = 19
+text = "100 COINS"
+
+[node name="Content" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 48.0
+offset_top = 96.0
+offset_right = -48.0
+offset_bottom = -96.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 18
+
+[node name="CardsRow" type="HBoxContainer" parent="Content"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 24
+
+[node name="DetailPanel" type="PanelContainer" parent="Content"]
+custom_minimum_size = Vector2(0, 175)
+layout_mode = 2
+
+[node name="HBox" type="HBoxContainer" parent="Content/DetailPanel"]
+layout_mode = 2
+theme_override_constants/separation = 28
+
+[node name="InfoCol" type="VBoxContainer" parent="Content/DetailPanel/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+theme_override_constants/separation = 8
+
+[node name="NameLabel" type="Label" parent="Content/DetailPanel/HBox/InfoCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.3, 1)
+theme_override_font_sizes/font_size = 24
+text = "BLAZE"
+
+[node name="DescLabel" type="Label" parent="Content/DetailPanel/HBox/InfoCol"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Description"
+autowrap_mode = 3
+
+[node name="SpecialLabel" type="Label" parent="Content/DetailPanel/HBox/InfoCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.92, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "SPECIAL MOVE:"
+
+[node name="StatsCol" type="VBoxContainer" parent="Content/DetailPanel/HBox"]
+custom_minimum_size = Vector2(440, 0)
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 8
+
+[node name="HPRow" type="HBoxContainer" parent="Content/DetailPanel/HBox/StatsCol"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Lbl" type="Label" parent="Content/DetailPanel/HBox/StatsCol/HPRow"]
+custom_minimum_size = Vector2(95, 0)
+layout_mode = 2
+text = "HEALTH"
+
+[node name="Bar" type="ProgressBar" parent="Content/DetailPanel/HBox/StatsCol/HPRow"]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+show_percentage = false
+
+[node name="SpeedRow" type="HBoxContainer" parent="Content/DetailPanel/HBox/StatsCol"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Lbl" type="Label" parent="Content/DetailPanel/HBox/StatsCol/SpeedRow"]
+custom_minimum_size = Vector2(95, 0)
+layout_mode = 2
+text = "SPEED"
+
+[node name="Bar" type="ProgressBar" parent="Content/DetailPanel/HBox/StatsCol/SpeedRow"]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+show_percentage = false
+
+[node name="PowerRow" type="HBoxContainer" parent="Content/DetailPanel/HBox/StatsCol"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Lbl" type="Label" parent="Content/DetailPanel/HBox/StatsCol/PowerRow"]
+custom_minimum_size = Vector2(95, 0)
+layout_mode = 2
+text = "ATTACK"
+
+[node name="Bar" type="ProgressBar" parent="Content/DetailPanel/HBox/StatsCol/PowerRow"]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+show_percentage = false
+
+[node name="SpecialRow" type="HBoxContainer" parent="Content/DetailPanel/HBox/StatsCol"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Lbl" type="Label" parent="Content/DetailPanel/HBox/StatsCol/SpecialRow"]
+custom_minimum_size = Vector2(95, 0)
+layout_mode = 2
+text = "SPECIAL"
+
+[node name="Bar" type="ProgressBar" parent="Content/DetailPanel/HBox/StatsCol/SpecialRow"]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+show_percentage = false
+
+[node name="BottomBar" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 48.0
+offset_top = -78.0
+offset_right = -48.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 20
+
+[node name="BackBtn" type="Button" parent="BottomBar"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+text = "BACK"
+
+[node name="ShopBtn" type="Button" parent="BottomBar"]
+custom_minimum_size = Vector2(210, 0)
+layout_mode = 2
+text = "UPGRADE SHOP"
+
+[node name="Spacer" type="Control" parent="BottomBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="NextBtn" type="Button" parent="BottomBar"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+text = "NEXT: SELECT STAGE"

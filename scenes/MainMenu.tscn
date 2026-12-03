@@ -1,0 +1,245 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/MainMenu.gd" id="1_menu"]
+[ext_resource type="Script" path="res://scripts/utils/ArenaRenderer.gd" id="2_arena"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="BGViewport" type="Node2D" parent="."]
+
+[node name="ArenaRenderer" type="Node2D" parent="BGViewport"]
+script = ExtResource("2_arena")
+
+[node name="DarkTint" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.03, 0.08, 0.45)
+
+[node name="ShowcaseLayer" type="Node2D" parent="."]
+
+[node name="PlayerPreview" type="AnimatedSprite2D" parent="ShowcaseLayer"]
+position = Vector2(215, 480)
+
+[node name="BossPreview" type="AnimatedSprite2D" parent="ShowcaseLayer"]
+position = Vector2(1065, 465)
+
+[node name="TopRightCoins" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -245.0
+offset_top = 20.0
+offset_right = -24.0
+offset_bottom = 76.0
+grow_horizontal = 0
+
+[node name="HBox" type="HBoxContainer" parent="TopRightCoins"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 10
+
+[node name="CoinIcon" type="TextureRect" parent="TopRightCoins/HBox"]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CoinsLabel" type="Label" parent="TopRightCoins/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.25, 1)
+theme_override_font_sizes/font_size = 20
+text = "100 COINS"
+
+[node name="TitleBox" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -380.0
+offset_top = 44.0
+offset_right = 380.0
+offset_bottom = 185.0
+grow_horizontal = 2
+theme_override_constants/separation = 6
+
+[node name="GameTitle" type="Label" parent="TitleBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.22, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.04, 0.24, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 58
+text = "TURBO CLASH ARCADE"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="TitleBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.42, 0.92, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 22
+text = "2D ARCADE FIGHTING CHAMPIONSHIP"
+horizontal_alignment = 1
+
+[node name="CenterMenu" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -205.0
+offset_top = -120.0
+offset_right = 205.0
+offset_bottom = 225.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="CenterMenu"]
+custom_minimum_size = Vector2(390, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="CenterMenu/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="PlayBtn" type="Button" parent="CenterMenu/Panel/VBox"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+text = "PLAY ARCADE"
+
+[node name="ShopBtn" type="Button" parent="CenterMenu/Panel/VBox"]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+text = "UPGRADE SHOP"
+
+[node name="SettingsBtn" type="Button" parent="CenterMenu/Panel/VBox"]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+text = "SETTINGS"
+
+[node name="ExitBtn" type="Button" parent="CenterMenu/Panel/VBox"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+text = "EXIT"
+
+[node name="FooterHint" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -38.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.84, 0.88, 0.96, 0.85)
+theme_override_font_sizes/font_size = 16
+text = "Controls: A/D Move | W Jump | J Normal | K Heavy | L Special | Space Block (Touch Controls Supported)"
+horizontal_alignment = 1
+
+[node name="SettingsOverlay" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.02, 0.06, 0.8)
+
+[node name="Center" type="CenterContainer" parent="SettingsOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="SettingsOverlay/Center"]
+custom_minimum_size = Vector2(480, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="SettingsOverlay/Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="SettingsOverlay/Center/Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 30
+text = "SETTINGS"
+horizontal_alignment = 1
+
+[node name="SFXRow" type="HBoxContainer" parent="SettingsOverlay/Center/Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Label" type="Label" parent="SettingsOverlay/Center/Panel/VBox/SFXRow"]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "SFX Volume"
+
+[node name="SFXSlider" type="HSlider" parent="SettingsOverlay/Center/Panel/VBox/SFXRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 0.85
+
+[node name="BGMRow" type="HBoxContainer" parent="SettingsOverlay/Center/Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Label" type="Label" parent="SettingsOverlay/Center/Panel/VBox/BGMRow"]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Music Volume"
+
+[node name="BGMSlider" type="HSlider" parent="SettingsOverlay/Center/Panel/VBox/BGMRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 0.65
+
+[node name="TouchRow" type="HBoxContainer" parent="SettingsOverlay/Center/Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Label" type="Label" parent="SettingsOverlay/Center/Panel/VBox/TouchRow"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+text = "Touch Controls"
+
+[node name="TouchModeBtn" type="Button" parent="SettingsOverlay/Center/Panel/VBox/TouchRow"]
+custom_minimum_size = Vector2(150, 42)
+layout_mode = 2
+text = "AUTO"
+
+[node name="ResetBtn" type="Button" parent="SettingsOverlay/Center/Panel/VBox"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "RESET SAVE DATA"
+
+[node name="CloseBtn" type="Button" parent="SettingsOverlay/Center/Panel/VBox"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "SAVE & CLOSE"

@@ -1,0 +1,419 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/Battle.gd" id="1_battle"]
+[ext_resource type="Script" path="res://scripts/utils/ArenaRenderer.gd" id="2_arena"]
+[ext_resource type="Script" path="res://scripts/ui/TouchButton.gd" id="3_touch"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(1400, 140)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_left"]
+size = Vector2(60, 800)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_right"]
+size = Vector2(60, 800)
+
+[node name="Battle" type="Node2D"]
+script = ExtResource("1_battle")
+
+[node name="ArenaRenderer" type="Node2D" parent="."]
+script = ExtResource("2_arena")
+
+[node name="ArenaBounds" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="FloorCollision" type="CollisionShape2D" parent="ArenaBounds"]
+position = Vector2(640, 660)
+shape = SubResource("RectangleShape2D_floor")
+
+[node name="WallLeft" type="CollisionShape2D" parent="ArenaBounds"]
+position = Vector2(-30, 360)
+shape = SubResource("RectangleShape2D_wall_left")
+
+[node name="WallRight" type="CollisionShape2D" parent="ArenaBounds"]
+position = Vector2(1310, 360)
+shape = SubResource("RectangleShape2D_wall_right")
+
+[node name="FightersLayer" type="Node2D" parent="."]
+
+[node name="FXLayer" type="Node2D" parent="."]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(640, 360)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="TopBar" type="HBoxContainer" parent="HUD"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 18.0
+offset_top = 14.0
+offset_right = -18.0
+offset_bottom = 148.0
+grow_horizontal = 2
+theme_override_constants/separation = 14
+
+[node name="PlayerPanel" type="PanelContainer" parent="HUD/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBox" type="VBoxContainer" parent="HUD/TopBar/PlayerPanel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="HeaderRow" type="HBoxContainer" parent="HUD/TopBar/PlayerPanel/VBox"]
+layout_mode = 2
+
+[node name="PlayerNameLabel" type="Label" parent="HUD/TopBar/PlayerPanel/VBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+text = "BLAZE"
+
+[node name="Pips" type="HBoxContainer" parent="HUD/TopBar/PlayerPanel/VBox/HeaderRow"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Pip1" type="ColorRect" parent="HUD/TopBar/PlayerPanel/VBox/HeaderRow/Pips"]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+color = Color(0.24, 0.26, 0.34, 1)
+
+[node name="Pip2" type="ColorRect" parent="HUD/TopBar/PlayerPanel/VBox/HeaderRow/Pips"]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+color = Color(0.24, 0.26, 0.34, 1)
+
+[node name="PlayerHPBar" type="ProgressBar" parent="HUD/TopBar/PlayerPanel/VBox"]
+custom_minimum_size = Vector2(0, 26)
+layout_mode = 2
+value = 100.0
+show_percentage = false
+
+[node name="HPLabel" type="Label" parent="HUD/TopBar/PlayerPanel/VBox/PlayerHPBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 14
+text = "120 / 120"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlayerSPBar" type="ProgressBar" parent="HUD/TopBar/PlayerPanel/VBox"]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+value = 50.0
+show_percentage = false
+
+[node name="BuffsRow" type="HBoxContainer" parent="HUD/TopBar/PlayerPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BuffLabel" type="Label" parent="HUD/TopBar/PlayerPanel/VBox/BuffsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.75, 0.85, 0.96, 1)
+theme_override_font_sizes/font_size = 13
+text = "NO TEMP BUFFS"
+
+[node name="PotionButton" type="Button" parent="HUD/TopBar/PlayerPanel/VBox/BuffsRow"]
+layout_mode = 2
+text = "HEAL POTION [H] (x1)"
+
+[node name="CenterPanel" type="PanelContainer" parent="HUD/TopBar"]
+custom_minimum_size = Vector2(230, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="HUD/TopBar/CenterPanel"]
+layout_mode = 2
+alignment = 1
+
+[node name="LevelLabel" type="Label" parent="HUD/TopBar/CenterPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.82, 0.3, 1)
+theme_override_font_sizes/font_size = 13
+text = "LVL 1 - DOJO"
+horizontal_alignment = 1
+
+[node name="RoundLabel" type="Label" parent="HUD/TopBar/CenterPanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "ROUND 1"
+horizontal_alignment = 1
+
+[node name="TimerLabel" type="Label" parent="HUD/TopBar/CenterPanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "60"
+horizontal_alignment = 1
+
+[node name="CoinsRow" type="HBoxContainer" parent="HUD/TopBar/CenterPanel/VBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="CoinIcon" type="TextureRect" parent="HUD/TopBar/CenterPanel/VBox/CoinsRow"]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CoinsLabel" type="Label" parent="HUD/TopBar/CenterPanel/VBox/CoinsRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.25, 1)
+theme_override_font_sizes/font_size = 15
+text = "100"
+
+[node name="EnemyPanel" type="PanelContainer" parent="HUD/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBox" type="VBoxContainer" parent="HUD/TopBar/EnemyPanel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="HeaderRow" type="HBoxContainer" parent="HUD/TopBar/EnemyPanel/VBox"]
+layout_mode = 2
+
+[node name="Pips" type="HBoxContainer" parent="HUD/TopBar/EnemyPanel/VBox/HeaderRow"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Pip1" type="ColorRect" parent="HUD/TopBar/EnemyPanel/VBox/HeaderRow/Pips"]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+color = Color(0.24, 0.26, 0.34, 1)
+
+[node name="Pip2" type="ColorRect" parent="HUD/TopBar/EnemyPanel/VBox/HeaderRow/Pips"]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+color = Color(0.24, 0.26, 0.34, 1)
+
+[node name="EnemyNameLabel" type="Label" parent="HUD/TopBar/EnemyPanel/VBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+text = "KAITO"
+horizontal_alignment = 2
+
+[node name="EnemyHPBar" type="ProgressBar" parent="HUD/TopBar/EnemyPanel/VBox"]
+custom_minimum_size = Vector2(0, 26)
+layout_mode = 2
+value = 100.0
+show_percentage = false
+
+[node name="HPLabel" type="Label" parent="HUD/TopBar/EnemyPanel/VBox/EnemyHPBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 14
+text = "110 / 110"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EnemySPBar" type="ProgressBar" parent="HUD/TopBar/EnemyPanel/VBox"]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+value = 50.0
+show_percentage = false
+
+[node name="ControlsHint" type="Label" parent="HUD"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -30.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.85, 0.88, 0.95, 0.72)
+theme_override_font_sizes/font_size = 14
+text = "Move: A / D  |  Jump: W  |  Normal: J  |  Heavy: K  |  Special: L  |  Block: Space  |  Potion: H  |  Pause: Esc"
+horizontal_alignment = 1
+
+[node name="ComboLabel" type="Label" parent="HUD"]
+visible = false
+offset_left = 38.0
+offset_top = 175.0
+offset_right = 330.0
+offset_bottom = 225.0
+theme_override_colors/font_color = Color(1, 0.85, 0.2, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 30
+text = "3 HIT COMBO!"
+
+[node name="AnnouncementLabel" type="Label" parent="HUD"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -360.0
+offset_top = -90.0
+offset_right = 360.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.25, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 56
+text = "ROUND 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PauseButton" type="Button" parent="HUD"]
+offset_left = 1210.0
+offset_top = 156.0
+offset_right = 1262.0
+offset_bottom = 200.0
+text = "II"
+
+[node name="TouchControls" type="Control" parent="HUD"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LeftCluster" type="Control" parent="HUD/TouchControls"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 22.0
+offset_top = -180.0
+offset_right = 320.0
+offset_bottom = -20.0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="BtnLeft" type="PanelContainer" parent="HUD/TouchControls/LeftCluster"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 60.0
+offset_right = 84.0
+offset_bottom = 144.0
+script = ExtResource("3_touch")
+
+[node name="BtnRight" type="PanelContainer" parent="HUD/TouchControls/LeftCluster"]
+layout_mode = 0
+offset_left = 104.0
+offset_top = 60.0
+offset_right = 188.0
+offset_bottom = 144.0
+script = ExtResource("3_touch")
+
+[node name="BtnJump" type="PanelContainer" parent="HUD/TouchControls/LeftCluster"]
+layout_mode = 0
+offset_left = 208.0
+offset_top = 20.0
+offset_right = 292.0
+offset_bottom = 104.0
+script = ExtResource("3_touch")
+
+[node name="RightCluster" type="Control" parent="HUD/TouchControls"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -360.0
+offset_top = -195.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="BtnNormal" type="PanelContainer" parent="HUD/TouchControls/RightCluster"]
+layout_mode = 0
+offset_left = 160.0
+offset_top = 74.0
+offset_right = 244.0
+offset_bottom = 158.0
+script = ExtResource("3_touch")
+
+[node name="BtnHeavy" type="PanelContainer" parent="HUD/TouchControls/RightCluster"]
+layout_mode = 0
+offset_left = 252.0
+offset_top = 24.0
+offset_right = 336.0
+offset_bottom = 108.0
+script = ExtResource("3_touch")
+
+[node name="BtnSpecial" type="PanelContainer" parent="HUD/TouchControls/RightCluster"]
+layout_mode = 0
+offset_left = 154.0
+offset_top = -14.0
+offset_right = 238.0
+offset_bottom = 70.0
+script = ExtResource("3_touch")
+
+[node name="BtnBlock" type="PanelContainer" parent="HUD/TouchControls/RightCluster"]
+layout_mode = 0
+offset_left = 56.0
+offset_top = 74.0
+offset_right = 140.0
+offset_bottom = 158.0
+script = ExtResource("3_touch")
+
+[node name="PauseOverlay" type="ColorRect" parent="HUD"]
+process_mode = 2
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.02, 0.06, 0.72)
+
+[node name="Center" type="CenterContainer" parent="HUD/PauseOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="HUD/PauseOverlay/Center"]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="HUD/PauseOverlay/Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="HUD/PauseOverlay/Center/Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.25, 1)
+theme_override_font_sizes/font_size = 32
+text = "PAUSED"
+horizontal_alignment = 1
+
+[node name="ResumeBtn" type="Button" parent="HUD/PauseOverlay/Center/Panel/VBox"]
+layout_mode = 2
+text = "RESUME"
+
+[node name="RestartBtn" type="Button" parent="HUD/PauseOverlay/Center/Panel/VBox"]
+layout_mode = 2
+text = "RESTART MATCH"
+
+[node name="LevelsBtn" type="Button" parent="HUD/PauseOverlay/Center/Panel/VBox"]
+layout_mode = 2
+text = "LEVEL SELECT"
+
+[node name="MenuBtn" type="Button" parent="HUD/PauseOverlay/Center/Panel/VBox"]
+layout_mode = 2
+text = "MAIN MENU"
