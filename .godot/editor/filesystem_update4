@@ -1,17 +1,1 @@
-res://scripts/autoload/AudioManager.gd
-res://scripts/fighters/Enemy.gd
-res://scripts/fighters/FighterBase.gd
-res://scripts/ui/FighterSelect.gd
-res://scripts/ui/LevelSelect.gd
-res://scripts/ui/Shop.gd
-res://scripts/utils/SpriteFactory.gd
 res://scripts/battle/Battle.gd
-res://scripts/fighters/Boss.gd
-res://scripts/fighters/Player.gd
-res://scripts/fighters/Projectile.gd
-res://scripts/ui/MainMenu.gd
-res://scripts/ui/ResultScreen.gd
-res://scripts/autoload/GameManager.gd
-res://scripts/ui/TouchButton.gd
-res://scripts/utils/ArenaRenderer.gd
-res://scripts/utils/UITheme.gd

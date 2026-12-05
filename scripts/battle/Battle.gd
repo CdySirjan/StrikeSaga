@@ -259,8 +259,8 @@ func _handle_time_up() -> void:
 	_player.controls_enabled = false
 	_enemy.controls_enabled = false
 
-	var p_pct := _player.current_hp / maxf(1.0, _player.max_hp)
-	var e_pct := _enemy.current_hp / maxf(1.0, _enemy.max_hp)
+	var p_pct: float = float(_player.current_hp) / maxf(1.0, float(_player.max_hp))
+	var e_pct: float = float(_enemy.current_hp) / maxf(1.0, float(_enemy.max_hp))
 	if is_equal_approx(p_pct, e_pct):
 		_finish_round("draw", "TIME UP - DRAW!")
 	elif p_pct > e_pct:
